@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Prescriptions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-container">
+
+<aside class="sidebar">
+
+<div class="sidebar-header">
+
+<i class="bi bi-heart-pulse-fill"></i>
+
+<h2>Clinic CMS</h2>
+
+</div>
+
+<ul>
+
+<li><a href="/doctor/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+
+<li><a href="/doctor/profile"><i class="bi bi-person-circle"></i> My Profile</a></li>
+
+<li><a href="/doctor/schedule"><i class="bi bi-calendar-week-fill"></i> Schedule</a></li>
+
+<li><a href="/doctor/records"><i class="bi bi-file-medical-fill"></i> Medical Records</a></li>
+
+<li class="active">
+<a href="/doctor/prescriptions">
+<i class="bi bi-capsule-pill"></i>
+Prescriptions
+</a>
+</li>
+
+<li>
+
+<form action="/logout" method="POST">
+
+<button class="logout-btn">
+
+<i class="bi bi-box-arrow-right"></i>
+
+Logout
+
+</button>
+
+</form>
+
+</li>
+
+</ul>
+
+</aside>
+
+<main class="dashboard-content">
+
+<header class="dashboard-header">
+
+<h1>
+
+<i class="bi bi-capsule-pill"></i>
+
+Prescriptions
+
+</h1>
+
+<p>
+
+View all prescriptions you've written.
+
+</p>
+
+</header>
+<section class="dashboard-panel">
+
+<h2>
+
+<i class="bi bi-capsule-pill"></i>
+
+Issued Prescriptions
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Patient</th>
+
+<th>Diagnosis</th>
+
+<th>Prescription</th>
+
+<th>Date Issued</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% if (prescriptions.length > 0) { %>
+
+<% prescriptions.forEach(record => { %>
+
+<tr>
+
+<td>
+
+<%= record.firstName %> <%= record.lastName %>
+
+</td>
+
+<td>
+
+<%= record.diagnosis %>
+
+</td>
+
+<td>
+
+<%= record.prescription %>
+
+</td>
+
+<td>
+
+<%= new Date(record.createdAt).toLocaleDateString() %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+<% } else { %>
+
+<tr>
+
+<td colspan="4">
+
+No prescriptions found.
+
+</td>
+
+</tr>
+
+<% } %>
+
+</tbody>
+
+</table>
+
+</section>
+</main>
+
+</div>
+
+</body>
+
+</html>

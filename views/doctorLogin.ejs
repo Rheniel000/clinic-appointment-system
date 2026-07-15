@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Doctor Login | Clinic Management System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="auth-body">
+
+<% if (message) { %>
+<div class="overlay-message <%= message.type === 'success' ? 'alert-success' : 'alert-danger' %>">
+    <%= message.text %>
+</div>
+<% } %>
+
+<div class="auth-page">
+
+<div class="auth-card">
+
+<header class="auth-header">
+
+<div class="portal-icon">
+<i class="bi bi-heart-pulse-fill"></i>
+</div>
+
+<h1 class="portal-title">
+Doctor Portal
+</h1>
+
+<p class="portal-subtitle">
+Sign in to access your assigned patients, appointments and medical records.
+</p>
+
+</header>
+
+<% if (errors && errors.length > 0) { %>
+<ul class="error-list">
+<% errors.forEach(error => { %>
+<li><%= error.msg %></li>
+<% }) %>
+</ul>
+<% } %>
+
+<form method="POST" action="/doctor/login" class="auth-form">
+
+<label for="email">
+<i class="bi bi-envelope-fill"></i>
+Email Address
+</label>
+
+<input
+type="email"
+id="email"
+name="email"
+class="auth-input"
+placeholder="doctor@ntc.edu.ph"
+autocomplete="email"
+required>
+
+<label for="password">
+<i class="bi bi-lock-fill"></i>
+Password
+</label>
+
+<div class="password-wrapper">
+
+<input
+type="password"
+id="password"
+name="password"
+class="auth-input"
+placeholder="Enter your password"
+autocomplete="current-password"
+required>
+
+<button
+type="button"
+id="togglePassword"
+class="password-toggle">
+
+<i class="bi bi-eye"></i>
+
+</button>
+
+</div>
+
+<div class="form-options">
+
+<div class="remember-wrap">
+<input type="checkbox" id="remember" name="remember">
+<label for="remember">Remember Me</label>
+</div>
+
+<a href="/forgot-password" class="forgot-link">
+Forgot Password?
+</a>
+
+</div>
+
+<button type="submit" class="auth-btn">
+
+<i class="bi bi-box-arrow-in-right"></i>
+
+Doctor Login
+
+</button>
+
+</form>
+
+<p class="auth-switch">
+
+Patient?
+
+<a href="/login">
+Go to Patient Login
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const password=document.getElementById("password");
+const toggle=document.getElementById("togglePassword");
+
+toggle.addEventListener("click",()=>{
+
+if(password.type==="password"){
+
+password.type="text";
+toggle.innerHTML='<i class="bi bi-eye-slash"></i>';
+
+}else{
+
+password.type="password";
+toggle.innerHTML='<i class="bi bi-eye"></i>';
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medical Records</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-container">
+
+<aside class="sidebar">
+
+<div class="sidebar-header">
+
+<i class="bi bi-heart-pulse-fill"></i>
+
+<h2>Clinic CMS</h2>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="/admin/dashboard">
+
+<i class="bi bi-speedometer2"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/admin/doctors">
+
+<i class="bi bi-person-badge-fill"></i>
+
+Manage Doctors
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/admin/patients">
+
+<i class="bi bi-people-fill"></i>
+
+Patients
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/admin/appointments">
+
+<i class="bi bi-calendar-check-fill"></i>
+
+Appointments
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="/admin/records">
+
+<i class="bi bi-file-medical-fill"></i>
+
+Medical Records
+
+</a>
+
+</li>
+
+<li>
+
+<form action="/logout" method="POST">
+
+<button class="logout-btn">
+
+<i class="bi bi-box-arrow-right"></i>
+
+Logout
+
+</button>
+
+</form>
+
+</li>
+
+</ul>
+
+</aside>
+
+<main class="dashboard-content">
+
+<header class="dashboard-header">
+
+<h1>
+
+<i class="bi bi-file-medical-fill"></i>
+
+Medical Records
+
+</h1>
+
+<p>
+
+View all patient medical records in the clinic.
+
+</p>
+
+</header>
+<section class="dashboard-panel">
+
+<h2>
+
+<i class="bi bi-journal-medical"></i>
+
+All Medical Records
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Patient</th>
+
+<th>Doctor</th>
+
+<th>Specialization</th>
+
+<th>Diagnosis</th>
+
+<th>Treatment</th>
+
+<th>Prescription</th>
+
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% if(records.length > 0){ %>
+
+<% records.forEach(record => { %>
+
+<tr>
+
+<td>
+
+<%= record.patientFirstName %> <%= record.patientLastName %>
+
+</td>
+
+<td>
+
+Dr. <%= record.doctorFirstName %> <%= record.doctorLastName %>
+
+</td>
+
+<td>
+
+<%= record.specialization %>
+
+</td>
+
+<td>
+
+<%= record.diagnosis %>
+
+</td>
+
+<td>
+
+<%= record.treatment %>
+
+</td>
+
+<td>
+
+<%= record.prescription %>
+
+</td>
+
+<td>
+
+<%= new Date(record.createdAt).toLocaleDateString() %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+<% } else { %>
+
+<tr>
+
+<td colspan="7">
+
+No medical records found.
+
+</td>
+
+</tr>
+
+<% } %>
+
+</tbody>
+
+</table>
+
+</section>
+</main>
+
+</div>
+
+</body>
+
+</html>

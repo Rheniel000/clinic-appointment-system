@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Appointment</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/patient/dashboard">Dashboard</a>
+    <a href="/patient/appointment">Book Appointment</a>
+    <a href="/patient/profile">Profile</a>
+    <a href="/patient/records">Medical Records</a>
+    <form action="/logout" method="POST" style="display:inline;">
+      <button type="submit">Logout</button>
+    </form>
+  </nav>
+
+  <h1>Book Appointment</h1>
+  <% if (errors && errors.length > 0) { %>
+    <ul>
+      <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+    </ul>
+  <% } %>
+
+  <form method="POST" action="/patient/appointment">
+    <label>Doctor</label>
+    <select name="doctorId" required>
+      <% doctors.forEach(d => { %>
+        <option value="<%= d.id %>"><%= d.username %> - <%= d.specialization %></option>
+      <% }) %>
+    </select>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Reason</label>
+    <textarea name="reason" required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

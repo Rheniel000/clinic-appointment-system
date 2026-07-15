@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-container">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="sidebar-header">
+
+<i class="bi bi-heart-pulse-fill"></i>
+
+<h2>Clinic CMS</h2>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="/patient/dashboard">
+
+<i class="bi bi-speedometer2"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/patient/appointment">
+
+<i class="bi bi-calendar-check-fill"></i>
+
+Book Appointment
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/patient/records">
+
+<i class="bi bi-file-medical-fill"></i>
+
+Medical Records
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="/patient/profile">
+
+<i class="bi bi-person-circle"></i>
+
+My Profile
+
+</a>
+
+</li>
+
+<li>
+
+<form action="/logout" method="POST">
+
+<button class="logout-btn">
+
+<i class="bi bi-box-arrow-right"></i>
+
+Logout
+
+</button>
+
+</form>
+
+</li>
+
+</ul>
+
+</aside>
+
+<main class="dashboard-content">
+
+<header class="dashboard-header">
+
+<h1>
+
+<i class="bi bi-person-circle"></i>
+
+My Profile
+
+</h1>
+
+<p>
+
+Manage your personal information.
+
+</p>
+
+</header>
+<section class="dashboard-panel">
+
+<h2>
+
+<i class="bi bi-person-vcard-fill"></i>
+
+Personal Information
+
+</h2>
+
+<form action="/patient/profile" method="POST">
+
+<label>
+
+<i class="bi bi-person-fill"></i>
+
+First Name
+
+</label>
+
+<input
+type="text"
+name="firstName"
+class="auth-input"
+value="<%= user.firstName %>"
+required>
+
+<label>
+
+<i class="bi bi-person-fill"></i>
+
+Last Name
+
+</label>
+
+<input
+type="text"
+name="lastName"
+class="auth-input"
+value="<%= user.lastName %>"
+required>
+
+<label>
+
+<i class="bi bi-envelope-fill"></i>
+
+Email Address
+
+</label>
+
+<input
+type="email"
+class="auth-input"
+value="<%= user.email %>"
+readonly>
+
+<label>
+
+<i class="bi bi-telephone-fill"></i>
+
+Phone Number
+
+</label>
+
+<input
+type="text"
+name="phoneNumber"
+class="auth-input"
+value="<%= user.phoneNumber %>"
+required>
+
+<label>
+
+<i class="bi bi-calendar-heart-fill"></i>
+
+Birthday
+
+</label>
+
+<input
+type="date"
+name="birthday"
+class="auth-input"
+value="<%= user.birthday ? user.birthday.toISOString().split('T')[0] : '' %>"
+required>
+
+<label>
+
+<i class="bi bi-person-badge-fill"></i>
+
+Username
+
+</label>
+
+<input
+type="text"
+class="auth-input"
+value="<%= user.username %>"
+readonly>
+
+<label>
+
+<i class="bi bi-shield-lock-fill"></i>
+
+Account Type
+
+</label>
+
+<input
+type="text"
+class="auth-input"
+value="<%= user.role %>"
+readonly>
+
+<br>
+
+<button
+type="submit"
+class="primary-btn">
+
+<i class="bi bi-save-fill"></i>
+
+Save Changes
+
+</button>
+
+</form>
+
+</section>
+</main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patients</title>
+
+<link rel="stylesheet" href="/style.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-container">
+
+<aside class="sidebar">
+
+<div class="sidebar-header">
+
+<i class="bi bi-heart-pulse-fill"></i>
+
+<h2>Clinic CMS</h2>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="/admin/dashboard">
+
+<i class="bi bi-speedometer2"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/admin/doctors">
+
+<i class="bi bi-person-badge-fill"></i>
+
+Manage Doctors
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="/admin/patients">
+
+<i class="bi bi-people-fill"></i>
+
+Patients
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/admin/appointments">
+
+<i class="bi bi-calendar-check-fill"></i>
+
+Appointments
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/admin/records">
+
+<i class="bi bi-file-medical-fill"></i>
+
+Medical Records
+
+</a>
+
+</li>
+
+<li>
+
+<form action="/logout" method="POST">
+
+<button class="logout-btn">
+
+<i class="bi bi-box-arrow-right"></i>
+
+Logout
+
+</button>
+
+</form>
+
+</li>
+
+</ul>
+
+</aside>
+
+<main class="dashboard-content">
+
+<h1>Registered Patients</h1>
+
+<table class="dashboard-table">
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Status</th>
+
+</tr>
+
+<% patients.forEach(patient=>{ %>
+
+<tr>
+
+<td>
+
+<%= patient.firstName %>
+
+<%= patient.lastName %>
+
+</td>
+
+<td>
+
+<%= patient.email %>
+
+</td>
+
+<td>
+
+<%= patient.phoneNumber %>
+
+</td>
+
+<td>
+
+<%= patient.isActive ? "Active" : "Disabled" %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</main>
+
+</div>
+
+</body>
+
+</html>

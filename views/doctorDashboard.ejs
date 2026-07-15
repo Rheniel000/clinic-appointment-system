@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Dashboard | Clinic Management System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+<div class="sidebar-header">
+
+<i class="bi bi-heart-pulse-fill"></i>
+
+<h2>Clinic CMS</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+
+<a href="/doctor/dashboard">
+
+<i class="bi bi-speedometer2"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/doctor/profile">
+
+<i class="bi bi-person-circle"></i>
+
+My Profile
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/doctor/schedule">
+
+<i class="bi bi-calendar-week-fill"></i>
+
+Schedule
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/doctor/records">
+
+<i class="bi bi-file-medical-fill"></i>
+
+Medical Records
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/doctor/prescriptions">
+
+<i class="bi bi-capsule-pill"></i>
+
+Prescriptions
+
+</a>
+
+</li>
+
+<li>
+
+<form action="/logout" method="POST">
+
+<button class="logout-btn">
+
+<i class="bi bi-box-arrow-right"></i>
+
+Logout
+
+</button>
+
+</form>
+
+</li>
+
+</ul>
+
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="dashboard-content">
+
+<header class="dashboard-header">
+
+<h1>
+
+Doctor Dashboard
+
+</h1>
+
+<p>
+
+Welcome back,
+
+<strong>
+
+Dr. <%= user.firstName %>
+
+</strong>
+
+</p>
+
+</header>
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats-grid">
+
+<div class="stat-card">
+
+<i class="bi bi-hourglass-split"></i>
+
+<h3>Pending</h3>
+
+<h2>
+
+<%= pending %>
+
+</h2>
+
+</div>
+
+<div class="stat-card">
+
+<i class="bi bi-check-circle-fill"></i>
+
+<h3>Confirmed</h3>
+
+<h2>
+
+<%= confirmed %>
+
+</h2>
+
+</div>
+
+<div class="stat-card">
+
+<i class="bi bi-check2-square"></i>
+
+<h3>Completed</h3>
+
+<h2>
+
+<%= completed %>
+
+</h2>
+
+</div>
+
+<div class="stat-card">
+
+<i class="bi bi-file-earmark-medical-fill"></i>
+
+<h3>Medical Records</h3>
+
+<h2>
+
+<%= totalRecords %>
+
+</h2>
+
+</div>
+
+</section>
+
+<!-- ================= APPOINTMENTS ================= -->
+
+<section class="dashboard-panel">
+
+<h2>
+
+<i class="bi bi-calendar-check-fill"></i>
+
+Today's Appointments
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>Patient</th>
+
+<th>Date</th>
+
+<th>Time</th>
+
+<th>Reason</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+<% if (appointments.length > 0) { %>
+
+<% appointments.forEach(app => { %>
+
+<tr>
+
+<td>
+
+<%= app.firstName %> <%= app.lastName %>
+
+</td>
+
+<td>
+
+<%= app.date %>
+
+</td>
+
+<td>
+
+<%= app.time %>
+
+</td>
+
+<td>
+
+<%= app.reason %>
+
+</td>
+
+<td>
+
+<span class="status-badge">
+
+<%= app.status %>
+
+</span>
+
+</td>
+
+<td>
+
+<form
+action="/doctor/appointment/approve"
+method="POST"
+style="display:inline;">
+
+<input
+type="hidden"
+name="appointmentId"
+value="<%= app.id %>">
+
+<button
+type="submit"
+class="primary-btn">
+
+<i class="bi bi-check-circle-fill"></i>
+
+Approve
+
+</button>
+
+</form>
+
+<form
+action="/doctor/appointment/decline"
+method="POST"
+style="display:inline;margin-left:6px;">
+
+<input
+type="hidden"
+name="appointmentId"
+value="<%= app.id %>">
+
+<button
+type="submit"
+class="secondary-btn">
+
+<i class="bi bi-x-circle-fill"></i>
+
+Decline
+
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td colspan="6">
+
+<div class="dashboard-panel">
+
+<h3>
+
+<i class="bi bi-file-earmark-medical-fill"></i>
+
+Add Medical Record
+
+</h3>
+
+<form
+action="/doctor/record/add"
+method="POST">
+
+<input
+type="hidden"
+name="patientId"
+value="<%= app.patientId %>">
+
+<input
+type="hidden"
+name="appointmentId"
+value="<%= app.id %>">
+
+<label>Diagnosis</label>
+
+<textarea
+name="diagnosis"
+class="auth-input"
+required></textarea>
+
+<label>Treatment</label>
+
+<textarea
+name="treatment"
+class="auth-input"
+required></textarea>
+
+<label>Prescription</label>
+
+<textarea
+name="prescription"
+class="auth-input"
+required></textarea>
+
+<br><br>
+
+<button
+type="submit"
+class="primary-btn">
+
+<i class="bi bi-save-fill"></i>
+
+Save Medical Record
+
+</button>
+
+</form>
+
+</div>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+<% } else { %>
+
+<tr>
+
+<td colspan="6">
+
+No appointments found.
+
+</td>
+
+</tr>
+
+<% } %>
+
+</table>
+
+</section>
+<!-- ================= QUICK SUMMARY ================= -->
+
+<section class="dashboard-panel">
+
+<h2>
+
+<i class="bi bi-info-circle-fill"></i>
+
+Doctor Information
+
+</h2>
+
+<table class="info-table">
+
+<tr>
+
+<td>Doctor</td>
+
+<td>
+
+Dr. <%= user.firstName %>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Email</td>
+
+<td>
+
+<%= user.email %>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Total Appointments</td>
+
+<td>
+
+<%= appointments.length %>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Medical Records Created</td>
+
+<td>
+
+<%= totalRecords %>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Status</td>
+
+<td>
+
+<span class="status-active">
+
+● Online
+
+</span>
+
+</td>
+
+</tr>
+
+</table>
+
+</section>
+
+</main>
+
+</div>
+
+</body>
+
+</html>

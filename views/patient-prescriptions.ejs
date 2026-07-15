@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Prescriptions</title>
+</head>
+<body>
+  <h1>Prescriptions for <%= user.firstName %> <%= user.lastName %></h1>
+
+  <table>
+    <tr><th>Date</th><th>Doctor</th><th>Medication</th><th>Dosage</th><th>Instructions</th></tr>
+    <% prescriptions.forEach(p => { %>
+      <tr>
+        <td><%= p.issuedAt %></td>
+        <td><%= p.doctorId %></td>
+        <td><%= p.medication %></td>
+        <td><%= p.dosage %></td>
+        <td><%= p.instructions %></td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>
